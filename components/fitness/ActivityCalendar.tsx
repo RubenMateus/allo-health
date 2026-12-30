@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { dayKey, type FitnessDay } from "@/services/metrics";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -50,7 +50,7 @@ export function ActivityCalendar({
       accessible
       accessibilityLabel={`Active on ${activeDays} of the last ${days.length} days`}
     >
-      <View className="flex-row" style={styles.months}>
+      <View className="flex-row" style={{ gap: MONTH_GAP }}>
         {months.map((month) => {
           const lead = month.getDay();
           const daysInMonth = new Date(
@@ -73,7 +73,7 @@ export function ActivityCalendar({
               <Text className="type-subheading text-text mb-md text-[14px]">
                 {formatMonth(month)}
               </Text>
-              <View className="flex-row mb-xs" style={styles.row}>
+              <View className="flex-row mb-xs" style={{ gap: CELL_GAP }}>
                 {WEEKDAYS.map((letter, index) => (
                   <Text
                     key={index}
@@ -84,7 +84,7 @@ export function ActivityCalendar({
                   </Text>
                 ))}
               </View>
-              <View className="flex-row flex-wrap" style={styles.grid}>
+              <View className="flex-row flex-wrap" style={{ gap: CELL_GAP }}>
                 {cells.map((key, index) => {
                   const count = key ? sessions.get(key) : undefined;
                   return (
@@ -127,9 +127,3 @@ export function ActivityCalendar({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  months: { gap: MONTH_GAP },
-  row: { gap: CELL_GAP },
-  grid: { gap: CELL_GAP },
-});

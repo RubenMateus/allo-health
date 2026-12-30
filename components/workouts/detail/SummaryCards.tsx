@@ -49,10 +49,7 @@ export function HeroCards({
           <Zap color={colors.stress} size={14} />
           <Text className="type-badge text-stress uppercase">Strain</Text>
         </View>
-        <Text
-          className="type-display tabular-nums"
-          style={{ color: colors.strainEnd }}
-        >
+        <Text className="type-display tabular-nums text-strain-end">
           {strain.toFixed(1)}
         </Text>
         <Text className="type-mono-small text-text-subtle">of 21</Text>

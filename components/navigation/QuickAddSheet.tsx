@@ -9,14 +9,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react-native";
-import {
-  ActivityIndicator,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, Modal, Pressable, Text, View } from "react-native";
 
 import { useHealthSync } from "@/hooks/useHealthSync";
 import { toDayKey } from "@/services/journal";
@@ -53,8 +46,9 @@ export function QuickAddSheet({
     >
       <View className="flex-1 justify-end bg-scrim">
         <Pressable
+          accessibilityRole="button"
           accessibilityLabel="Close quick add"
-          style={StyleSheet.absoluteFill}
+          className="absolute inset-0"
           onPress={onClose}
         />
         <BlurView

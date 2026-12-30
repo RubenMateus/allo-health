@@ -10,7 +10,7 @@ import {
   ScanHeart,
 } from "lucide-react-native";
 import { useState, type ComponentRef, type RefObject } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { QuickAddSheet } from "@/components/navigation/QuickAddSheet";
@@ -50,7 +50,7 @@ export function FloatingTabBar({
       <View className="w-full rounded-full border border-outline-glass overflow-hidden">
         <LinearGradient
           colors={gradients.glassEdge}
-          style={StyleSheet.absoluteFill}
+          className="absolute inset-0"
         />
         <BlurView
           blurTarget={blurTarget}

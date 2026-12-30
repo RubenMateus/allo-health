@@ -8,6 +8,7 @@ import type { Workout } from "@/services/health/types";
 import { calculateTrainingLoad, dayKey } from "@/services/metrics";
 import { trainingWeek } from "@/services/metrics/workouts";
 import { useTheme } from "@/theme/ThemeProvider";
+import { cn } from "@/utils/cn";
 import { formatNumber } from "@/utils/formatters";
 
 export function LoadCard({
@@ -46,8 +47,10 @@ export function LoadCard({
         title="Training load"
         trailing={
           <Text
-            className="type-badge uppercase"
-            style={{ color: muscular ? colors.fat : colors.primary }}
+            className={cn(
+              "type-badge uppercase",
+              muscular ? "text-fat" : "text-primary",
+            )}
           >
             {muscular ? "Muscular" : "Cardio"}
           </Text>
@@ -63,11 +66,11 @@ export function LoadCard({
         <View className="gap-xs">
           <View className="h-2 rounded-full bg-track overflow-hidden">
             <View
-              className="h-full rounded-full"
-              style={{
-                width: `${share}%`,
-                backgroundColor: muscular ? colors.fat : colors.primary,
-              }}
+              className={cn(
+                "h-full rounded-full",
+                muscular ? "bg-fat" : "bg-primary",
+              )}
+              style={{ width: `${share}%` }}
             />
           </View>
           <Text className="type-mono-small text-text-subtle">

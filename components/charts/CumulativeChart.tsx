@@ -1,5 +1,5 @@
 import { useId, useMemo } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import Svg, {
   Circle,
   Defs,
@@ -159,10 +159,10 @@ export function CumulativeChart({
         <Text
           key={tick}
           className="type-mono-small text-text-subtle absolute right-0 text-right"
-          style={[
-            styles.axisLabel,
-            { top: chart.y(tick * chart.step * 60) - 7 },
-          ]}
+          style={{
+            width: AXIS_WIDTH - 6,
+            top: chart.y(tick * chart.step * 60) - 7,
+          }}
         >
           {tick === 0 ? "0" : `${tick * chart.step}h`}
         </Text>
@@ -170,7 +170,3 @@ export function CumulativeChart({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  axisLabel: { width: AXIS_WIDTH - 6 },
-});

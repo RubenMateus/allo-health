@@ -17,6 +17,7 @@ import {
 import type { DashboardData } from "@/services/health/dashboard";
 import { energyStatus } from "@/services/metrics/energy";
 import { useTheme } from "@/theme/ThemeProvider";
+import { cn } from "@/utils/cn";
 import { formatTime } from "@/utils/formatters";
 
 /** The intraday stress chart and the Energy Bank row that opens its page. */
@@ -165,17 +166,19 @@ function Marker({
   value: number;
   tone: "positive" | "neutral" | "warning";
 }) {
-  const { colors } = useTheme();
-  const color =
-    tone === "positive"
-      ? colors.primary
-      : tone === "warning"
-        ? colors.stress
-        : colors.text;
   return (
     <View className="gap-xs">
       <Text className="type-badge text-text-subtle">{label}</Text>
-      <Text className="type-mono tabular-nums" style={{ color }}>
+      <Text
+        className={cn(
+          "type-mono tabular-nums",
+          tone === "positive"
+            ? "text-primary"
+            : tone === "warning"
+              ? "text-stress"
+              : "text-text",
+        )}
+      >
         {value}
       </Text>
     </View>

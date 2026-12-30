@@ -1,7 +1,7 @@
 import { BlurTargetView } from "expo-blur";
 import { Tabs } from "expo-router/js-tabs";
 import { useRef, type ComponentRef } from "react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 
 import { FloatingTabBar } from "@/components/navigation/FloatingTabBar";
 import { useWidgetSync } from "@/hooks/useWidgetSync";
@@ -13,7 +13,7 @@ export default function TabLayout() {
   useWidgetSync();
 
   return (
-    <BlurTargetView ref={blurTarget} style={styles.container}>
+    <BlurTargetView ref={blurTarget} className="flex-1">
       <Tabs
         tabBar={(props) => (
           <FloatingTabBar {...props} blurTarget={blurTarget} />
@@ -31,5 +31,3 @@ export default function TabLayout() {
     </BlurTargetView>
   );
 }
-
-const styles = StyleSheet.create({ container: { flex: 1 } });

@@ -8,7 +8,10 @@ export default function NotFoundScreen() {
       <View className="flex-1 items-center justify-center p-2xl">
         <Text className="type-heading text-text">Route unavailable</Text>
         <Link href="/" asChild>
-          <Pressable className="mt-lg py-md px-xl rounded-full bg-surface-high">
+          <Pressable
+            accessibilityRole="link"
+            className="mt-lg py-md px-xl rounded-full bg-surface-high"
+          >
             <Text className="type-body-small text-primary-bright">
               Return home
             </Text>
