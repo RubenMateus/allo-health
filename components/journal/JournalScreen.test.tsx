@@ -1,11 +1,16 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, render, screen } from "@testing-library/react-native";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react-native";
 
 import { useDayStore } from "@/stores/dayStore";
 import { useJournalStore } from "@/stores/journalStore";
 import { ThemeProvider } from "@/theme/ThemeProvider";
 
-import { JournalScreen } from "./JournalScreen";
+import { JournalScreen, PAST_ENTRIES_PAGE } from "./JournalScreen";
 
 jest.mock("@/services/journal/storage", () => ({
   journalStorage: {
@@ -101,5 +106,54 @@ describe("JournalScreen day navigation", () => {
     expect(
       screen.getByTestId("journal-entry-2026-11-16").props.accessibilityState,
     ).toEqual({ selected: false });
+  });
+});
+
+describe("JournalScreen past entries", () => {
+  // 70 past days, newest first like the store keeps them.
+  const many = Array.from({ length: 70 }, (_, index) => {
+    const day = new Date(2026, 10, 17 - index);
+    const key = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}`;
+    return entry(key);
+  });
+
+  beforeEach(() => {
+    jest.useFakeTimers({ now: new Date(2026, 10, 18, 12) });
+    useDayStore.setState({ selectedDay: null, todayKey: "2026-11-18" });
+    useJournalStore.setState({
+      entries: many,
+      hydrated: true,
+      loadFailed: false,
+    });
+  });
+  afterEach(async () => {
+    await cleanup();
+    client.clear();
+    jest.useRealTimers();
+  });
+
+  const shown = () => screen.queryAllByTestId(/^journal-entry-/).length;
+
+  it("shows the newest page and adds a page per tap", async () => {
+    await renderJournal();
+    expect(shown()).toBe(PAST_ENTRIES_PAGE);
+    expect(screen.getByText("70 entries")).toBeTruthy();
+
+    await fireEvent.press(screen.getByText("Show 30 more · 40 left"));
+    expect(shown()).toBe(60);
+
+    await fireEvent.press(screen.getByText("Show 10 more entries"));
+    expect(shown()).toBe(70);
+    expect(screen.queryByText(/Show \d+ more/)).toBeNull();
+  });
+
+  it("shows far enough to reach a chosen day further back", async () => {
+    useDayStore.setState({ selectedDay: many[44]!.date });
+    await renderJournal();
+    expect(shown()).toBe(45);
+    expect(
+      screen.getByTestId(`journal-entry-${many[44]!.date}`).props
+        .accessibilityState,
+    ).toEqual({ selected: true });
   });
 });

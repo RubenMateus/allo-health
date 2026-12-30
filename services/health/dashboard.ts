@@ -9,14 +9,13 @@ import {
   signalsFor,
   sleepAsOf,
   type DailyScore,
-  type SignalKind,
 } from "@/services/metrics/daily";
 import type { EnergyPoint } from "@/services/metrics/energy";
 
+import { readSignalHistories } from "./signalHistory";
 import type {
   GlucoseData,
   HealthProvider,
-  HealthSample,
   NutritionData,
   PermissionState,
   SleepData,
@@ -165,38 +164,4 @@ export async function loadDashboardData(
       glucose: results[6]?.status === "rejected",
     },
   };
-}
-
-const SIGNALS: SignalKind[] = ["hrv", "restingHeartRate", "respiratoryRate"];
-
-/**
- * Daily averages for the recovery signals over the `days` before `anchor`'s day,
- * through the end of that day. A history that can't be read leaves that signal
- * on its fixed baseline.
- */
-export async function readSignalHistories(
-  provider: HealthProvider,
-  days = BASELINE_DAYS + 1,
-  anchor: Date = new Date(),
-): Promise<Record<SignalKind, HealthSample[]>> {
-  const since = new Date(anchor);
-  since.setHours(0, 0, 0, 0);
-  since.setDate(since.getDate() - days);
-  // No later than now: today's window is still open.
-  const endOfDay = new Date(anchor);
-  endOfDay.setHours(23, 59, 59, 999);
-  const until = new Date(Math.min(endOfDay.getTime(), Date.now()));
-  const results = await Promise.allSettled(
-    SIGNALS.map((kind) =>
-      Promise.resolve().then(() =>
-        provider.getBiomarkerHistory(kind, since, until),
-      ),
-    ),
-  );
-  return Object.fromEntries(
-    SIGNALS.map((kind, index) => {
-      const result = results[index];
-      return [kind, result?.status === "fulfilled" ? result.value : []];
-    }),
-  ) as Record<SignalKind, HealthSample[]>;
 }

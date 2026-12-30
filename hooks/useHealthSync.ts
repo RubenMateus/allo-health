@@ -1,6 +1,7 @@
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
+import { forgetRecentSignals } from "@/services/health/signalHistory";
 import { useHealthStore } from "@/stores/healthStore";
 import { useSettingsStore } from "@/stores/settingsStore";
 
@@ -23,6 +24,7 @@ const isHealthQuery = (query: { queryKey: readonly unknown[] }) =>
  */
 export async function syncHealthData(queryClient: QueryClient) {
   await useHealthStore.getState().restoreConnection();
+  forgetRecentSignals();
   await queryClient.refetchQueries({ predicate: isHealthQuery });
   const failed = queryClient
     .getQueryCache()
