@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/RubenMateus/allo-health/compare/v1.3.0...v1.3.1) (2026-12-30)
+
+
+### Performance
+
+* share the recovery history read and page past journal entries ([#74](https://github.com/RubenMateus/allo-health/issues/74)) ([b93f44d](https://github.com/RubenMateus/allo-health/commit/b93f44dc6cf86b6505c74aa2fec2a8f54860e117))
+
 ## [1.3.0](https://github.com/RubenMateus/allo-health/compare/v1.2.0...v1.3.0) (2026-12-30)
 
 
