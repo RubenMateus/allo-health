@@ -138,6 +138,8 @@ The home and lock screen widgets also keep their last props (today's scores and 
 
 The score history is a cache (`services/scores/history.ts`). The first time, the app computes the last 14 days from Health. After that it keeps finished days and only recomputes the last 2 (watches sync late) plus any empty day from the past week, at most every 6 hours. Days you browse further back are read live from Health and then cached. Deleting the app clears all four databases.
 
+Recovery's 30-day baselines (HRV, resting heart rate, respiratory rate) are read through `services/health/signalHistory.ts`, which keeps the daily values in memory for the app session so Home, past days, the score history and the calendar share one read per signal. Today and the last 2 days are read again after 5 minutes, on pull to refresh and on Sync; connecting a source clears it. It is never written to disk.
+
 ### Backups
 
 Settings → Backup writes the journal, the stored scores and the age and sex from the profile to one JSON file (`allo-health-backup-YYYY-MM-DD.json`) in the app's cache, then opens the system share sheet so the person chooses where it goes (Files, iCloud Drive, a computer). The app never uploads it. Restore opens the system file picker, shows what the file holds, and on confirm adds it to what is already on the phone: missing journal days are added and a day on both keeps the check-in saved last, stored score days are kept and only missing ones are added, and age or sex fill in only where empty. Nothing is deleted. The file format lives in `services/backup/` (`BACKUP_VERSION`); bump it when the layout changes in a way older builds can't read, and they will refuse the file instead of misreading it.
