@@ -40,6 +40,12 @@ Shown with the built-in sample data in the dark theme. Allo Health also has a li
 
 </details>
 
+**Widgets** (previews drawn from the widget layouts; device captures to follow)
+
+| iPhone home screen | iPhone lock screen | Android home screen |
+| --- | --- | --- |
+| <img src="docs/images/widgets/ios-home-dark.png" width="240" alt="iPhone small and medium widgets, dark theme"> | <img src="docs/images/widgets/ios-lock.png" width="240" alt="iPhone lock screen widgets"> | <img src="docs/images/widgets/android-home-dark.png" width="240" alt="Android widget, dark theme"> |
+
 ## What you get
 
 **Home**
@@ -85,7 +91,7 @@ Shown with the built-in sample data in the dark theme. Allo Health also has a li
 **Widgets**
 
 - **Home screen.** On iPhone, a small widget shows one ring (recovery by default; long-press to pick strain or sleep) and a medium widget shows all three. On Android, a 4×2 widget shows all three. Tap a ring to open its page.
-- **Lock screen (iPhone).** A ring, a three-line summary or a single line above the clock.
+- **Lock screen (iPhone).** A ring, a three-line summary or a single line above the clock. The ring and summary follow the score picked for the widget.
 - Widgets show the scores from the last time you opened the app, with the time they were updated. At midnight they clear until you open the app again, so yesterday never shows as today.
 
 Units follow your region (for example mg/dL or mmol/L for glucose, kcal or kJ for energy, km or miles for distance), and times follow your phone's 12 or 24 hour setting.
