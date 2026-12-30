@@ -1,4 +1,4 @@
-import { readSignalHistories } from "@/services/health/dashboard";
+import { readSignalHistories } from "@/services/health/signalHistory";
 import type { HealthProvider, HealthSample } from "@/services/health/types";
 import { fromDayKey, shiftDayKey, toDayKey } from "@/services/journal";
 import {

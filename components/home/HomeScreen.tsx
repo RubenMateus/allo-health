@@ -14,6 +14,7 @@ import { NutritionGlucoseSection } from "@/components/home/NutritionGlucoseSecti
 import { StressEnergySection } from "@/components/home/StressEnergySection";
 import { useDayDashboard } from "@/hooks/useHealthDashboard";
 import type { DashboardData } from "@/services/health/dashboard";
+import { forgetRecentSignals } from "@/services/health/signalHistory";
 import { fromDayKey } from "@/services/journal";
 import { useIsToday, useSelectedDayKey } from "@/stores/dayStore";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -47,6 +48,7 @@ export function HomeScreen() {
         refreshing={isFetching}
         onRefresh={() => {
           void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+          forgetRecentSignals();
           void refetch();
           // The last finished days, for watches that sync late.
           void queryClient.invalidateQueries({ queryKey: ["score-history"] });

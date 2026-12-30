@@ -21,6 +21,7 @@ import {
   RingsPage,
   WelcomePage,
 } from "@/components/onboarding/pages";
+import { clearSignalHistory } from "@/services/health/signalHistory";
 import type { HealthProfile } from "@/services/health/types";
 import {
   connectPageState,
@@ -106,6 +107,8 @@ export function OnboardingScreen() {
     setConnecting(true);
     try {
       await requestConnection();
+      // A new source or new access: read every history again.
+      clearSignalHistory();
       await queryClient.invalidateQueries();
     } finally {
       setConnecting(false);
