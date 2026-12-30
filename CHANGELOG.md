@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/RubenMateus/allo-health/compare/v1.2.0...v1.3.0) (2026-12-30)
+
+
+### Features
+
+* home and lock screen widgets ([#71](https://github.com/RubenMateus/allo-health/issues/71)) ([a7e273d](https://github.com/RubenMateus/allo-health/commit/a7e273d2d1ecf8f5e85eb3807848789d33f1fed2))
+
 ## [1.2.0](https://github.com/RubenMateus/allo-health/compare/v1.1.0...v1.2.0) (2026-12-30)
 
 
