@@ -1,36 +1,27 @@
 import { Platform } from "react-native";
 
-import type { HealthProvider } from "@/services/health/types";
-import type { DailyScore } from "@/services/metrics/daily";
-import { ringsWidget } from "@/widgets/RingsWidget";
+import type { WidgetTimelineEntry } from "./common";
 
-import {
-  ringsWidgetProps,
-  ringsWidgetTimeline,
-  type RingsWidgetProps,
-} from "./rings";
-
-type RingsWidgetTarget = {
-  updateSnapshot(props: RingsWidgetProps): void;
-  updateTimeline(entries: { date: Date; props: RingsWidgetProps }[]): void;
+/** The parts of an expo-widgets `Widget` the app uses. */
+export type WidgetTarget<P> = {
+  updateSnapshot(props: P): void;
+  updateTimeline(entries: WidgetTimelineEntry<P>[]): void;
 };
 
 /**
- * Hands today's scores to the home and lock screen widgets. iOS also gets a
- * midnight entry that blanks the rings; Android widgets have no timeline.
+ * Hands new props to a widget. iOS gets the whole timeline (today, then the
+ * midnight reset); Android widgets have no timeline, so they get today only.
+ * Does nothing where there are no widgets (web) and never throws.
  */
-export function syncRingsWidget(
-  today: DailyScore,
-  source: HealthProvider["kind"],
-  now: Date = new Date(),
-  widget: RingsWidgetTarget | null = ringsWidget,
+export function pushWidget<P>(
+  widget: WidgetTarget<P> | null,
+  timeline: WidgetTimelineEntry<P>[],
   os: typeof Platform.OS = Platform.OS,
 ) {
-  if (!widget) return;
-  const props = ringsWidgetProps(today, source, now);
+  if (!widget || timeline.length === 0) return;
   try {
-    if (os === "ios") widget.updateTimeline(ringsWidgetTimeline(props, now));
-    else widget.updateSnapshot(props);
+    if (os === "ios") widget.updateTimeline(timeline);
+    else widget.updateSnapshot(timeline[0]!.props);
   } catch (error) {
     // A widget that can't update must never break the app.
     if (__DEV__) console.warn("Widget update failed", error);

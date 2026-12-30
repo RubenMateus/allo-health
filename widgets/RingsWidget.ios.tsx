@@ -7,6 +7,7 @@ import {
   gaugeStyle,
   minimumScaleFactor,
   monospacedDigit,
+  privacySensitive,
   scaleEffect,
   tint,
   widgetURL,
@@ -24,7 +25,8 @@ type RingsConfiguration = { metric?: "recovery" | "strain" | "sleep" };
 // widget extension, so it can't use anything declared outside its own body:
 // helpers live inside it, and theme colors arrive in props. The small and
 // circular sizes show the score picked in the widget's settings (Recovery by
-// default); medium shows all three.
+// default); medium shows all three. Lock screen sizes are privacySensitive,
+// so iOS shows placeholders there until the phone is unlocked.
 const RingsWidget = (
   props: RingsWidgetProps,
   env: WidgetEnvironment<RingsConfiguration>,
@@ -69,6 +71,7 @@ const RingsWidget = (
   const picked =
     rings[env.configuration?.metric ?? "recovery"] ?? rings.recovery;
   const background = containerBackground(canvas, "widget");
+  const hidden = privacySensitive();
 
   function ring(metric: typeof picked, scale: number, box: number) {
     return (
@@ -101,7 +104,7 @@ const RingsWidget = (
 
   if (env.widgetFamily === "accessoryInline") {
     return (
-      <Text modifiers={[widgetURL("allohealth://"), background]}>
+      <Text modifiers={[widgetURL("allohealth://"), background, hidden]}>
         {order.map((metric) => `${metric.short} ${metric.shown}`).join(" · ")}
       </Text>
     );
@@ -124,6 +127,7 @@ const RingsWidget = (
           gaugeStyle("circularCapacity"),
           widgetURL(picked.url),
           background,
+          hidden,
         ]}
       >
         <Text>{picked.short}</Text>
@@ -136,7 +140,7 @@ const RingsWidget = (
       <VStack
         alignment="leading"
         spacing={1}
-        modifiers={[widgetURL("allohealth://"), background]}
+        modifiers={[widgetURL("allohealth://"), background, hidden]}
       >
         <Text
           modifiers={[font({ size: 15, weight: "bold", design: "rounded" })]}

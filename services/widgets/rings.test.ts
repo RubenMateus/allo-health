@@ -1,8 +1,8 @@
 import type { DailyScore } from "@/services/metrics/daily";
 
+import { nextMidnight } from "./common";
 import {
   EMPTY_RINGS_WIDGET,
-  nextMidnight,
   ringsWidgetProps,
   ringsWidgetTimeline,
 } from "./rings";

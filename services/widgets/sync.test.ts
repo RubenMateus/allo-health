@@ -1,46 +1,33 @@
-import type { DailyScore } from "@/services/metrics/daily";
+import { pushWidget } from "./sync";
 
-import { syncRingsWidget } from "./sync";
-
-jest.mock("@/widgets/RingsWidget", () => ({ ringsWidget: null }));
-
-const today = {
-  date: "2026-12-30",
-  strain: 10,
-  recovery: 80,
-  sleepScore: 90,
-} as DailyScore;
-const now = new Date(2026, 11, 30, 8, 0);
+type Props = { value: number };
+const timeline = [
+  { date: new Date(2026, 11, 30, 8), props: { value: 1 } },
+  { date: new Date(2026, 11, 31), props: { value: 0 } },
+];
 
 const fakeWidget = () => ({
-  updateSnapshot: jest.fn(),
-  updateTimeline: jest.fn(),
+  updateSnapshot: jest.fn<void, [Props]>(),
+  updateTimeline: jest.fn<void, [typeof timeline]>(),
 });
 
-describe("syncRingsWidget", () => {
-  it("schedules today and a midnight reset on iOS", () => {
+describe("pushWidget", () => {
+  it("hands iOS the whole timeline", () => {
     const widget = fakeWidget();
-    syncRingsWidget(today, "apple", now, widget, "ios");
-    expect(widget.updateTimeline).toHaveBeenCalledTimes(1);
-    const entries = widget.updateTimeline.mock.calls[0][0];
-    expect(entries).toHaveLength(2);
-    expect(entries[0].props.recovery).toBe(80);
+    pushWidget(widget, timeline, "ios");
+    expect(widget.updateTimeline).toHaveBeenCalledWith(timeline);
     expect(widget.updateSnapshot).not.toHaveBeenCalled();
   });
 
-  it("sets a snapshot on Android", () => {
+  it("hands Android today's props only", () => {
     const widget = fakeWidget();
-    syncRingsWidget(today, "health-connect", now, widget, "android");
-    expect(widget.updateSnapshot).toHaveBeenCalledWith(
-      expect.objectContaining({ strain: 10, sleep: 90 }),
-    );
+    pushWidget(widget, timeline, "android");
+    expect(widget.updateSnapshot).toHaveBeenCalledWith({ value: 1 });
     expect(widget.updateTimeline).not.toHaveBeenCalled();
   });
 
   it("does nothing without widgets (web)", () => {
-    expect(() =>
-      syncRingsWidget(today, "mock", now, null, "web"),
-    ).not.toThrow();
+    expect(() => pushWidget<Props>(null, timeline, "web")).not.toThrow();
   });
 
   it("never throws when the widget fails", () => {
@@ -49,9 +36,7 @@ describe("syncRingsWidget", () => {
       throw new Error("no app group");
     });
     const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-    expect(() =>
-      syncRingsWidget(today, "apple", now, widget, "ios"),
-    ).not.toThrow();
+    expect(() => pushWidget(widget, timeline, "ios")).not.toThrow();
     warn.mockRestore();
   });
 });
