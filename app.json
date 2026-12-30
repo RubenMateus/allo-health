@@ -82,7 +82,101 @@
       ],
       "expo-sqlite",
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.rubenmateus.allohealth.widgets",
+          "groupIdentifier": "group.com.rubenmateus.allohealth",
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "AlloRings",
+              "displayName": "Allo scores",
+              "description": "Today's recovery, strain and sleep.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "configuration": {
+                  "title": "Allo scores",
+                  "description": "Choose the score the small and lock screen widgets show.",
+                  "parameters": {
+                    "metric": {
+                      "title": "Score",
+                      "type": "enum",
+                      "values": [
+                        {
+                          "name": "Recovery",
+                          "value": "recovery"
+                        },
+                        {
+                          "name": "Strain",
+                          "value": "strain"
+                        },
+                        {
+                          "name": "Sleep",
+                          "value": "sleep"
+                        }
+                      ],
+                      "default": "recovery"
+                    }
+                  }
+                }
+              },
+              "android": {
+                "minWidth": 250,
+                "minHeight": 110,
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "resizeMode": "both"
+              }
+            },
+            {
+              "name": "AlloEnergy",
+              "displayName": "Energy Bank",
+              "description": "Your energy balance from the last time you opened Allo.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "accessoryCircular",
+                  "accessoryRectangular"
+                ]
+              },
+              "android": {
+                "minWidth": 110,
+                "minHeight": 110,
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "resizeMode": "both"
+              }
+            },
+            {
+              "name": "AlloJournal",
+              "displayName": "Journal",
+              "description": "Whether you've checked in today. Tap to check in.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "accessoryCircular",
+                  "accessoryInline"
+                ]
+              },
+              "android": {
+                "minWidth": 110,
+                "minHeight": 110,
+                "targetCellWidth": 2,
+                "targetCellHeight": 2,
+                "resizeMode": "both"
+              }
+            }
+          ]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

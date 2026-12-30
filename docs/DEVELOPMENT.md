@@ -134,6 +134,8 @@ Everything the app saves stays on the phone, in SQLite key-value stores (expo-sq
 | `profile.db` | Birth year and sex entered in the app |
 | `scores.db` | Daily strain, recovery and sleep scores and the Energy Bank's hourly curve for up to 730 days, so the week strip, month calendar, 14-day charts and summaries load without re-reading Health |
 
+The home and lock screen widgets also keep their last props (today's scores and status words, the Energy Bank balance, whether today has a journal check-in with its mood and energy but never the note, the update time and theme colors) in the app group `group.com.rubenmateus.allohealth` on iOS and in app storage on Android. Nothing else is shared with them.
+
 The score history is a cache (`services/scores/history.ts`). The first time, the app computes the last 14 days from Health. After that it keeps finished days and only recomputes the last 2 (watches sync late) plus any empty day from the past week, at most every 6 hours. Days you browse further back are read live from Health and then cached. Deleting the app clears all four databases.
 
 ### Backups
@@ -186,6 +188,17 @@ bunx expo run:ios   # or run:android
 
 One-time setup: enable **Allow GitHub Actions to create and approve pull requests** in the repository settings (Settings → Actions → General → Workflow permissions), or the release PR can't be opened.
 
+## Widgets
+
+Home and lock screen widgets use [`expo-widgets`](https://docs.expo.dev/versions/v58.0.0/sdk/widgets/) with `@expo/ui` (SwiftUI on iOS, Jetpack Compose / Glance on Android). The config lives in the `expo-widgets` plugin entry in `app.json`. Prebuild generates an iOS widget extension (`com.rubenmateus.allohealth.widgets`) and an Android `AppWidgetProvider`, so rebuild the dev client after changing it.
+
+- Three widgets: `AlloRings` (scores), `AlloEnergy` (Energy Bank) and `AlloJournal` (today's check-in), each in `widgets/<Name>Widget.ios.tsx` and `.android.tsx`, with a `.ts` web stub. Each function starts with a `"widget"` directive, which turns it into a string that runs in the widget process. It can't use hooks, imports or anything declared outside its body, so theme colors come in through props.
+- Lock screen sizes use `privacySensitive()`, so iOS shows placeholders until the phone is unlocked.
+- `services/widgets/rings.ts`, `energy.ts` and `journal.ts` build each widget's props. `common.ts` holds the palette and the iOS timeline helper that resets a widget at midnight.
+- `hooks/useWidgetSync.ts`, mounted in the tabs layout, pushes new props whenever today's dashboard or journal entry changes. Widgets never read Health themselves, so they only update when the app runs.
+- The widget extension and the app share an App Group. Signing with a free personal team may not allow App Groups. If Xcode refuses the capability, sign with a paid team.
+- Widgets do not exist in Expo Go or on web. To test, run `bun run ios` / `bun run android`, open the app once so it registers the layout and pushes today's scores, then add the widget from the home screen.
+
 ## Project layout
 
 ```
@@ -200,11 +213,13 @@ app/                 Expo Router routes; every file is a screen
 components/          UI: ui/ primitives, charts/, detail/, and one folder per screen
   navigation/        RootStack (every route, behind the intro gate), TabHeader, tab bar, quick add sheet
   day/               Week strip and month calendar sheet for browsing by day
+widgets/             Home and lock screen widget layouts (expo-widgets)
 hooks/               React Query hooks: dashboard, fitness, biomarkers, workout details, day scores, score history, period summary, sync
 services/health/     HealthProvider contract, HealthKit / Health Connect / mock adapters, data loaders
 services/metrics/    Pure estimates: sleep, recovery, strain, stress, energy (index.ts), daily scores (daily.ts), training load and zones (fitness.ts, training.ts), workouts, load balance, summaries
 services/coaching/   Deterministic daily training guidance
 services/scores/     Daily score history cache (scores.db)
+services/widgets/    What the widgets show and how the app hands it to them
 services/onboarding/ Intro steps and which ones to show
 services/journal, profile, settings, storage/  Persistence: SQLite on device, localStorage on web
 stores/              Zustand stores (health provider and connection, selected day, journal, profile, settings)

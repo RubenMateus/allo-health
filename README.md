@@ -40,6 +40,16 @@ Shown with the built-in sample data in the dark theme. Allo Health also has a li
 
 </details>
 
+**Widgets** (previews drawn from the widget layouts; device captures to follow)
+
+| iPhone home screen | Energy Bank and Journal | iPhone lock screen |
+| --- | --- | --- |
+| <img src="docs/images/widgets/ios-home-dark.png" width="240" alt="iPhone small and medium score widgets, dark theme"> | <img src="docs/images/widgets/ios-energy-journal-dark.png" width="240" alt="iPhone Energy Bank and Journal widgets, dark theme"> | <img src="docs/images/widgets/ios-lock.png" width="240" alt="iPhone lock screen widgets"> |
+
+| Lock screen while locked | Android scores | Android Energy Bank and Journal |
+| --- | --- | --- |
+| <img src="docs/images/widgets/ios-lock-locked.png" width="240" alt="iPhone lock screen widgets hidden while locked"> | <img src="docs/images/widgets/android-home-dark.png" width="240" alt="Android score widget, dark theme"> | <img src="docs/images/widgets/android-energy-journal-dark.png" width="240" alt="Android Energy Bank and Journal widgets, dark theme"> |
+
 ## What you get
 
 **Home**
@@ -82,6 +92,14 @@ Shown with the built-in sample data in the dark theme. Allo Health also has a li
 - **Backup and restore.** Export your journal, score history and profile to a file through the share sheet, and keep it wherever you like. Restore it on a new phone to bring everything back. The app never uploads it.
 - **Quick add.** The + button in the tab bar opens a journal check-in, today's readiness and sync.
 
+**Widgets**
+
+- **Scores.** On iPhone, a small widget shows one ring (recovery by default; long-press to pick strain or sleep) and a medium widget shows all three. On Android, a 4×2 widget shows all three. Tap a ring to open its page.
+- **Energy Bank.** Your energy balance with a battery bar and how much charged and drained today, as a small home screen widget, plus a lock screen ring and summary on iPhone.
+- **Journal.** Shows whether you've checked in today and your mood and energy. Tap it to open the check-in. On iPhone it also comes as a lock screen icon or a line above the clock.
+- **Lock screen (iPhone).** Score, Energy Bank and Journal widgets all have lock screen sizes. They show placeholders while the phone is locked and fill in once Face ID unlocks it.
+- Widgets show what the app saw the last time you opened it, with the time it was updated. At midnight they clear until you open the app again, so yesterday never shows as today.
+
 Units follow your region (for example mg/dL or mmol/L for glucose, kcal or kJ for energy, km or miles for distance), and times follow your phone's 12 or 24 hour setting.
 
 ## Your data stays on your phone
@@ -90,6 +108,7 @@ Privacy is the core design rule of Allo Health, not a setting.
 
 - **Read only.** The app asks Apple Health or Health Connect for read access only. It never writes to your health records.
 - **No network requests with health data.** Scores, estimates and guidance are calculated locally. Nothing is uploaded to a server.
+- **Widgets read only what the app hands them.** The app writes today's scores, energy balance and journal mood and energy (never your note) to storage it shares with its own widgets on the phone. Widgets never read Health or go online, and lock screen widgets stay hidden until you unlock.
 - **No analytics or tracking.** There are no analytics SDKs, crash reporters or ad trackers in the app.
 - **Backups are files you keep.** A backup is a file you save yourself through the share sheet. The app has no account or cloud of its own.
 - **You stay in control.** You can revoke access at any time in the Health app on iPhone or in Health Connect on Android.
