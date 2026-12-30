@@ -80,6 +80,12 @@ Shown with the built-in sample data in the dark theme. Allo Health also has a li
 - **Settings.** Tap the ••• button to choose a dark, light or system theme, edit your age and sex (used for VO₂ max ratings, body fat ratings and fitness age), re-sync your health data on demand, or replay the intro.
 - **Quick add.** The + button in the tab bar opens a journal check-in, today's readiness and sync.
 
+**Widgets**
+
+- **Home screen.** On iPhone, a small widget shows one ring (recovery by default; long-press to pick strain or sleep) and a medium widget shows all three. On Android, a 4×2 widget shows all three. Tap a ring to open its page.
+- **Lock screen (iPhone).** A ring, a three-line summary or a single line above the clock.
+- Widgets show the scores from the last time you opened the app, with the time they were updated. At midnight they clear until you open the app again, so yesterday never shows as today.
+
 Units follow your region (for example mg/dL or mmol/L for glucose, kcal or kJ for energy, km or miles for distance), and times follow your phone's 12 or 24 hour setting.
 
 ## Your data stays on your phone
@@ -88,6 +94,7 @@ Privacy is the core design rule of Allo Health, not a setting.
 
 - **Read only.** The app asks Apple Health or Health Connect for read access only. It never writes to your health records.
 - **No network requests with health data.** Scores, estimates and guidance are calculated locally. Nothing is uploaded to a server.
+- **Widgets read only what the app hands them.** The app writes today's three scores to storage it shares with its own widgets on the phone. Widgets never read Health or go online.
 - **No analytics or tracking.** There are no analytics SDKs, crash reporters or ad trackers in the app.
 - **You stay in control.** You can revoke access at any time in the Health app on iPhone or in Health Connect on Android.
 

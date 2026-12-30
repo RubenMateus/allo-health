@@ -4,11 +4,13 @@ import { useRef, type ComponentRef } from "react";
 import { StyleSheet, View } from "react-native";
 
 import { FloatingTabBar } from "@/components/navigation/FloatingTabBar";
+import { useWidgetSync } from "@/hooks/useWidgetSync";
 import { useTheme } from "@/theme/ThemeProvider";
 
 export default function TabLayout() {
   const { colors } = useTheme();
   const blurTarget = useRef<ComponentRef<typeof View>>(null);
+  useWidgetSync();
 
   return (
     <BlurTargetView ref={blurTarget} style={styles.container}>
