@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
-import { Lock } from "lucide-react-native";
-import { useEffect, useRef, useState, type ComponentRef } from "react";
-import { Alert, ScrollView, Text, View } from "react-native";
+import { ChevronDown, Lock } from "lucide-react-native";
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 
 import { CheckInCard } from "@/components/journal/CheckInCard";
 import { EntryCard } from "@/components/journal/EntryCard";
@@ -28,6 +28,9 @@ import { useJournalStore } from "@/stores/journalStore";
 import { useTheme } from "@/theme/ThemeProvider";
 import { formatDayLabel } from "@/utils/formatters";
 
+/** Past entries shown at first, and added per "Show more". */
+export const PAST_ENTRIES_PAGE = 30;
+
 export function JournalScreen() {
   const { colors } = useTheme();
   const entries = useJournalStore((state) => state.entries);
@@ -42,9 +45,15 @@ export function JournalScreen() {
   const [entryY, setEntryY] = useState<number | null>(null);
 
   const today = toDayKey(new Date());
-  const todayEntry = entries.find((entry) => entry.date === today) ?? null;
-  const pastEntries = entries.filter((entry) => entry.date !== today);
-  const week = summarizeWeek(entries, today);
+  const { todayEntry, pastEntries, week } = useMemo(
+    () => ({
+      todayEntry: entries.find((entry) => entry.date === today) ?? null,
+      pastEntries: entries.filter((entry) => entry.date !== today),
+      week: summarizeWeek(entries, today),
+    }),
+    [entries, today],
+  );
+  const [pageCount, setPageCount] = useState(1);
   const tagInsights = useTagInsights();
 
   const confirmDelete = (entry: JournalEntry) => {
@@ -62,9 +71,17 @@ export function JournalScreen() {
   const healthSheet = useHealthConnectSheet();
 
   // A past day with an entry: bring that entry into view once it is laid out.
-  const highlighted = pastEntries.some((entry) => entry.date === selectedDay)
-    ? selectedDay
-    : null;
+  const highlightedIndex = pastEntries.findIndex(
+    (entry) => entry.date === selectedDay,
+  );
+  const highlighted = highlightedIndex >= 0 ? selectedDay : null;
+  // Newest first, a page at a time; always far enough to reach the chosen day.
+  const visibleCount = Math.max(
+    pageCount * PAST_ENTRIES_PAGE,
+    highlightedIndex + 1,
+  );
+  const visibleEntries = pastEntries.slice(0, visibleCount);
+  const hiddenCount = pastEntries.length - visibleEntries.length;
   useEffect(() => {
     if (highlighted === null || pastListY === null || entryY === null) return;
     scrollRef.current?.scrollTo({ y: pastListY + entryY, animated: true });
@@ -149,15 +166,35 @@ export function JournalScreen() {
             }
           />
           {pastEntries.length ? (
-            pastEntries.map((entry) => (
-              <EntryCard
-                key={entry.date}
-                entry={entry}
-                highlighted={entry.date === highlighted}
-                onLayoutY={entry.date === highlighted ? setEntryY : undefined}
-                onDelete={() => confirmDelete(entry)}
-              />
-            ))
+            <>
+              {visibleEntries.map((entry) => (
+                <EntryCard
+                  key={entry.date}
+                  entry={entry}
+                  highlighted={entry.date === highlighted}
+                  onLayoutY={entry.date === highlighted ? setEntryY : undefined}
+                  onDelete={() => confirmDelete(entry)}
+                />
+              ))}
+              {hiddenCount > 0 ? (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => {
+                    void Haptics.selectionAsync();
+                    setPageCount(
+                      Math.ceil(visibleCount / PAST_ENTRIES_PAGE) + 1,
+                    );
+                  }}
+                  className="flex-row items-center justify-center gap-xs min-h-[40px] active:opacity-70"
+                >
+                  <Text className="type-caption text-text-muted">
+                    Show {Math.min(hiddenCount, PAST_ENTRIES_PAGE)} more of{" "}
+                    {hiddenCount}
+                  </Text>
+                  <ChevronDown color={colors.textMuted} size={14} />
+                </Pressable>
+              ) : null}
+            </>
           ) : (
             <Card>
               <EmptyState
