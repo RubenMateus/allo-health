@@ -23,13 +23,13 @@ import {
 } from "@/components/onboarding/pages";
 import type { HealthProfile } from "@/services/health/types";
 import {
-  afterConnect,
   connectPageState,
   INTRO_PAGES,
   mergeProfile,
+  needsProfile,
   pageAfterSwipe,
   profileIntro,
-  skipTarget,
+  SKIP_TARGET,
   usesSourceProfile,
   type OnboardingPage,
 } from "@/services/onboarding/flow";
@@ -124,7 +124,7 @@ export function OnboardingScreen() {
         ? await provider.getProfile().catch(() => null)
         : null;
       const merged = mergeProfile(source, { birthDate, sex });
-      if (afterConnect(merged) === "done") {
+      if (!needsProfile(merged)) {
         finish();
         return;
       }
@@ -183,11 +183,11 @@ export function OnboardingScreen() {
         ) : (
           <View />
         )}
-        {index < pages.indexOf(skipTarget()) ? (
+        {index < pages.indexOf(SKIP_TARGET) ? (
           <Pressable
             accessibilityRole="button"
             hitSlop={8}
-            onPress={() => goTo(pages.indexOf(skipTarget()))}
+            onPress={() => goTo(pages.indexOf(SKIP_TARGET))}
           >
             <Text className="type-caption text-text-subtle">Skip</Text>
           </Pressable>

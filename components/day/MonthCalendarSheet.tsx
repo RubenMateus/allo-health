@@ -3,10 +3,11 @@ import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
 import { ChevronLeft, ChevronRight, X } from "lucide-react-native";
 import { useState } from "react";
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { Modal, Pressable, Text, View } from "react-native";
 
 import { useDayScores } from "@/hooks/useDayScores";
 import { fromDayKey, toDayKey } from "@/services/journal";
+import { periodContaining } from "@/services/metrics/summary";
 import { useTodayKey } from "@/stores/dayStore";
 import { useTheme } from "@/theme/ThemeProvider";
 import { cn } from "@/utils/cn";
@@ -67,11 +68,9 @@ function CalendarContent({
   const [shown, setShown] = useState(month);
 
   const first = fromDayKey(`${shown}-01`);
-  const daysInMonth = new Date(
-    first.getFullYear(),
-    first.getMonth() + 1,
-    0,
-  ).getDate();
+  const daysInMonth = Number(
+    periodContaining("month", `${shown}-01`).end.slice(-2),
+  );
   const lead = (first.getDay() + 6) % 7;
   const keys = Array.from(
     { length: daysInMonth },
@@ -90,8 +89,9 @@ function CalendarContent({
   return (
     <View className="flex-1 justify-end bg-scrim">
       <Pressable
+        accessibilityRole="button"
         accessibilityLabel="Close calendar"
-        style={StyleSheet.absoluteFill}
+        className="absolute inset-0"
         onPress={onClose}
       />
       <BlurView

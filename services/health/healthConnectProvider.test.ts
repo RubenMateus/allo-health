@@ -48,7 +48,7 @@ function serve(records: Records) {
 
 /** A staged night: light / deep / light / REM / awake / light, in minutes. */
 function night(start: string, id: string, origin = SAMSUNG) {
-  const stages: Array<[number, number]> = [
+  const stages: [number, number][] = [
     [4, 60],
     [5, 75],
     [4, 90],

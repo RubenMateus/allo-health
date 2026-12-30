@@ -7,14 +7,7 @@ import {
   X,
 } from "lucide-react-native";
 import { useState } from "react";
-import {
-  ActivityIndicator,
-  Modal,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, Modal, Pressable, Text, View } from "react-native";
 
 import type { PermissionState } from "@/services/health/types";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -51,8 +44,9 @@ export function HealthPermissionSheet({
     >
       <View className="flex-1 justify-end bg-scrim">
         <Pressable
+          accessibilityRole="button"
           accessibilityLabel="Close connection sheet"
-          style={StyleSheet.absoluteFill}
+          className="absolute inset-0"
           onPress={onClose}
         />
         <BlurView
@@ -121,6 +115,10 @@ export function HealthPermissionSheet({
           ) : null}
           <Pressable
             accessibilityRole="button"
+            accessibilityState={{
+              disabled: connecting || connected,
+              busy: connecting,
+            }}
             disabled={connecting || connected}
             onPress={() => {
               setRequested(true);

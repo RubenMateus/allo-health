@@ -127,7 +127,6 @@ export async function loadDashboardData(
     now: anchor ?? now,
     dayStress,
   });
-  const { sleepScore, strain: strainScore } = today;
   const stress = stressSamples.length
     ? calculateStressTimeline(
         stressSamples,

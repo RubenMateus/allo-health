@@ -7,6 +7,7 @@ import { PanResponder, Pressable, Text, View } from "react-native";
 import { Pill } from "@/components/ui/primitives";
 import { useDayScores } from "@/hooks/useDayScores";
 import { fromDayKey, shiftDayKey, toDayKey } from "@/services/journal";
+import { periodContaining } from "@/services/metrics/summary";
 import { useDayStore, useSelectedDayKey, useTodayKey } from "@/stores/dayStore";
 import { useTheme } from "@/theme/ThemeProvider";
 import { cn } from "@/utils/cn";
@@ -21,7 +22,7 @@ const SWIPE_DISTANCE = 40;
 
 /** Monday of the week containing `key`. */
 function weekStartOf(key: string): string {
-  return shiftDayKey(key, -((fromDayKey(key).getDay() + 6) % 7));
+  return periodContaining("week", key).start;
 }
 
 function formatWeekRange(weekStart: string): string {
@@ -72,7 +73,8 @@ export function DayStrip() {
     setWeekStart(weekStartOf(selected));
   }
 
-  const move = (weeks: number) => setWeekStart((c) => shiftWeek(c, weeks, today));
+  const move = (weeks: number) =>
+    setWeekStart((c) => shiftWeek(c, weeks, today));
 
   const pan = useMemo(
     () =>
@@ -80,8 +82,10 @@ export function DayStrip() {
         onMoveShouldSetPanResponder: (_, g) =>
           Math.abs(g.dx) > 16 && Math.abs(g.dx) > Math.abs(g.dy) * 2,
         onPanResponderRelease: (_, g) => {
-          if (g.dx > SWIPE_DISTANCE) setWeekStart((c) => shiftWeek(c, -1, today));
-          else if (g.dx < -SWIPE_DISTANCE) setWeekStart((c) => shiftWeek(c, 1, today));
+          if (g.dx > SWIPE_DISTANCE)
+            setWeekStart((c) => shiftWeek(c, -1, today));
+          else if (g.dx < -SWIPE_DISTANCE)
+            setWeekStart((c) => shiftWeek(c, 1, today));
         },
       }),
     [today],

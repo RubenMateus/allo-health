@@ -1,11 +1,7 @@
 import type { HealthProfile, PermissionState } from "@/services/health/types";
 
 export type OnboardingPage =
-  | "welcome"
-  | "rings"
-  | "places"
-  | "connect"
-  | "profile";
+  "welcome" | "rings" | "places" | "connect" | "profile";
 
 /** The pages everyone sees. "profile" is added after connecting when needed. */
 export const INTRO_PAGES: OnboardingPage[] = [
@@ -16,9 +12,7 @@ export const INTRO_PAGES: OnboardingPage[] = [
 ];
 
 /** Skip never jumps past connect: you either connect or pick sample data. */
-export function skipTarget(): OnboardingPage {
-  return "connect";
-}
+export const SKIP_TARGET: OnboardingPage = "connect";
 
 /** What the health source shares wins; what was typed in fills the gaps. */
 export function mergeProfile(
@@ -54,11 +48,6 @@ export function connectPageState(
   if (permission === "partial") return "limited";
   if (permission === "denied") return "notGranted";
   return "idle";
-}
-
-/** Ask for age and sex whenever one is still missing, whatever was chosen on Connect. */
-export function afterConnect(profile: HealthProfile): "profile" | "done" {
-  return needsProfile(profile) ? "profile" : "done";
 }
 
 /**

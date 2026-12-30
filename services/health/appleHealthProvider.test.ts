@@ -77,7 +77,7 @@ const segment = (stage: string, start: Date, end: Date) => ({
 
 /** A Watch staged night: core / deep / core / REM / awake / core, in minutes. */
 function watchNight(start: Date) {
-  const stages: Array<[number, number]> = [
+  const stages: [number, number][] = [
     [3, 60],
     [4, 75],
     [3, 90],

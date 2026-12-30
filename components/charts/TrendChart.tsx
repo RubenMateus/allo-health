@@ -1,5 +1,5 @@
 import { useId, useMemo } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import Svg, {
   Circle,
   Defs,
@@ -146,7 +146,7 @@ export function TrendChart({
       </Svg>
       <View
         className="justify-between items-end"
-        style={[styles.axis, { height }]}
+        style={{ width: AXIS_WIDTH, paddingVertical: INSET - 7, height }}
       >
         <Text className="type-mono-small text-text-subtle">
           {formatValue(top)}
@@ -161,7 +161,3 @@ export function TrendChart({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  axis: { width: AXIS_WIDTH, paddingVertical: INSET - 7 },
-});

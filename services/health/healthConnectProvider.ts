@@ -171,7 +171,7 @@ export class HealthConnectProvider implements HealthProvider {
   }
 
   private toResult(
-    permissions: Array<{ accessType: string; recordType: string }>,
+    permissions: { accessType: string; recordType: string }[],
   ): PermissionResult {
     const count = new Set(
       permissions
@@ -580,7 +580,7 @@ export class HealthConnectProvider implements HealthProvider {
     kind: BiomarkerKind,
     since: Date,
     until = now(),
-  ): Promise<Array<{ time: string; value: number }>> {
+  ): Promise<{ time: string; value: number }[]> {
     switch (kind) {
       case "weight":
         return (await this.read("Weight", since, until)).map((record) => ({

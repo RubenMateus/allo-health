@@ -2,6 +2,7 @@ import type { Workout, WorkoutCategory } from "@/services/health/types";
 import { fromDayKey, shiftDayKey, tagLabels, toDayKey } from "@/services/journal";
 import type { JournalEntry, JournalTag } from "@/services/journal/types";
 import type { DailyScore } from "@/services/metrics/daily";
+import { workoutMinutes } from "@/services/metrics/fitness";
 import { loadBalance, loadBalanceRules } from "@/services/metrics/loadBalance";
 import { compareTags } from "@/services/metrics/tagInsights";
 
@@ -142,10 +143,7 @@ export function summarizeWorkouts(
     const start = new Date(workout.startedAt);
     if (!inPeriod(toDayKey(start), period)) continue;
     totals.count += 1;
-    totals.minutes += Math.max(
-      0,
-      Math.round((new Date(workout.endedAt).getTime() - start.getTime()) / 60_000),
-    );
+    totals.minutes += Math.round(workoutMinutes(workout));
     totals.activeEnergyKcal += Math.round(workout.activeEnergyKcal ?? 0);
     totals.byCategory[workout.category] += 1;
   }
