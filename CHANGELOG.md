@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/RubenMateus/allo-health/compare/v1.1.0...v1.2.0) (2026-12-30)
+
+
+### Features
+
+* back up and restore journal and score history ([#67](https://github.com/RubenMateus/allo-health/issues/67)) ([480f8d8](https://github.com/RubenMateus/allo-health/commit/480f8d898e1c95b08ca59777090330316cd22227))
+* show what journal tags do to next-morning recovery and sleep ([#66](https://github.com/RubenMateus/allo-health/issues/66)) ([af150f6](https://github.com/RubenMateus/allo-health/commit/af150f665455539002b914251f79a99b20ea195f))
+
 ## [1.1.0](https://github.com/RubenMateus/allo-health/compare/v1.0.0...v1.1.0) (2026-11-19)
 
 
