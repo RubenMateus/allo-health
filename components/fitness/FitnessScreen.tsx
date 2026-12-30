@@ -10,11 +10,6 @@ import {
 } from "lucide-react-native";
 import type { ReactNode } from "react";
 import { Pressable, Text, useWindowDimensions, View } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  withRepeat,
-  withTiming,
-} from "react-native-reanimated";
 
 import { CumulativeChart } from "@/components/charts/CumulativeChart";
 import { ActivityCalendar } from "@/components/fitness/ActivityCalendar";
@@ -36,6 +31,7 @@ import {
   Pill,
   Screen,
 } from "@/components/ui/primitives";
+import { SkeletonBlock } from "@/components/ui/SkeletonBlock";
 import { RecentWorkoutsCard } from "@/components/workouts/RecentWorkoutsCard";
 import { useBiomarkers } from "@/hooks/useBiomarkers";
 import { useFitnessDashboard } from "@/hooks/useFitnessDashboard";
@@ -483,11 +479,4 @@ function FitnessSkeleton() {
       </Card>
     </View>
   );
-}
-
-function SkeletonBlock({ className }: { className: string }) {
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: withRepeat(withTiming(0.42, { duration: 900 }), -1, true),
-  }));
-  return <Animated.View className={className} style={animatedStyle} />;
 }
