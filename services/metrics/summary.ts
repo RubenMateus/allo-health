@@ -3,6 +3,7 @@ import { fromDayKey, shiftDayKey, tagLabels, toDayKey } from "@/services/journal
 import type { JournalEntry, JournalTag } from "@/services/journal/types";
 import type { DailyScore } from "@/services/metrics/daily";
 import { loadBalance, loadBalanceRules } from "@/services/metrics/loadBalance";
+import { compareTags } from "@/services/metrics/tagInsights";
 
 export type PeriodKind = "week" | "month";
 
@@ -188,7 +189,10 @@ export type TagEffect = {
   tag: JournalTag;
   /** Tagged days whose next day is inside the period and has a recovery score. */
   days: number;
-  /** Next-day recovery average minus the period's recovery average; negative is lower. */
+  /**
+   * Next-day recovery after tagged days minus next-day recovery after logged days
+   * without the tag; negative is lower.
+   */
   recoveryDifference: number;
 };
 
@@ -207,28 +211,21 @@ export function tagEffects(
   scoresByDay: Record<string, DailyScore | null>,
   period: Period,
 ): TagEffect[] {
-  const periodAverage = averageOf(
-    Object.entries(scoresByDay)
-      .filter(([day]) => inPeriod(day, period))
-      .map(([, score]) => score?.recovery),
+  // Only next days inside the period count, so a week isn't judged on the next one.
+  const inside = Object.fromEntries(
+    Object.entries(scoresByDay).filter(([day]) => inPeriod(day, period)),
   );
-  if (periodAverage === null) return [];
-  const nextDay = new Map<JournalTag, number[]>();
-  for (const entry of entries) {
-    if (!inPeriod(entry.date, period)) continue;
-    const next = shiftDayKey(entry.date, 1);
-    const recovery = inPeriod(next, period) ? scoresByDay[next]?.recovery : null;
-    if (recovery === null || recovery === undefined) continue;
-    for (const tag of new Set(entry.tags)) {
-      nextDay.set(tag, [...(nextDay.get(tag) ?? []), recovery]);
-    }
-  }
-  return [...nextDay]
-    .filter(([, values]) => values.length >= summaryRules.tagMinDays)
-    .map(([tag, values]) => ({
-      tag,
-      days: values.length,
-      recoveryDifference: round1((averageOf(values) ?? 0) - periodAverage),
+  return compareTags(
+    entries,
+    inside,
+    { from: period.start, to: period.end },
+    summaryRules.tagMinDays,
+  )
+    .filter((c) => c.recovery.difference !== null)
+    .map((c) => ({
+      tag: c.tag,
+      days: c.recovery.taggedDays,
+      recoveryDifference: c.recovery.difference!,
     }))
     .sort((a, b) => a.recoveryDifference - b.recoveryDifference);
 }

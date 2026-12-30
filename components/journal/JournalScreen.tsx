@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 
+import { TagInsightsSection } from "@/components/journal/TagInsights";
 import { TabHeader } from "@/components/navigation/TabHeader";
 import { useHealthConnectSheet } from "@/components/permissions/useHealthConnectSheet";
 import {
@@ -35,6 +36,7 @@ import {
   type JournalWeekSummary,
   type Rating,
 } from "@/services/journal";
+import { useTagInsights } from "@/hooks/useTagInsights";
 import { useDayStore } from "@/stores/dayStore";
 import { useJournalStore } from "@/stores/journalStore";
 import { useTheme } from "@/theme/ThemeProvider";
@@ -71,6 +73,7 @@ export function JournalScreen() {
   const todayEntry = entries.find((entry) => entry.date === today) ?? null;
   const pastEntries = entries.filter((entry) => entry.date !== today);
   const week = summarizeWeek(entries, today);
+  const tagInsights = useTagInsights();
 
   const confirmDelete = (entry: JournalEntry) => {
     const remove = () => deleteEntry(entry.date);
@@ -150,6 +153,13 @@ export function JournalScreen() {
             </Card>
           )}
         </View>
+
+        {hydrated && !loadFailed ? (
+          <TagInsightsSection
+            comparisons={tagInsights.comparisons}
+            loading={tagInsights.loading}
+          />
+        ) : null}
 
         <View
           className="gap-md mt-section"

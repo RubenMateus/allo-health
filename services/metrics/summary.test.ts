@@ -203,20 +203,42 @@ const byDay = (days: DailyScore[]) =>
   Object.fromEntries(days.map((d) => [d.date, d])) as Record<string, DailyScore | null>;
 
 describe("tagEffects", () => {
-  it("compares next-day recovery with the period average", () => {
+  it("compares next-day recovery after tagged and untagged logged days", () => {
     const scores = byDay([
-      score("2026-11-16", 70, 10, 70),
       score("2026-11-17", 50, 10, 70),
-      score("2026-11-18", 70, 10, 70),
+      score("2026-11-18", 90, 10, 70),
       score("2026-11-19", 50, 10, 70),
+      score("2026-11-20", 70, 10, 70),
+      score("2026-11-21", 70, 10, 70),
     ]);
-    // average recovery 60; days after alcohol (17, 19) average 50.
+    // After alcohol (17, 19): 50. After logged days without it (19, 20): 70.
+    // The 18th has no entry, so its high next day is left out.
     const effects = tagEffects(
-      [entry("2026-11-16", ["alcohol"]), entry("2026-11-18", ["alcohol"])],
+      [
+        entry("2026-11-16", ["alcohol"]),
+        entry("2026-11-18", ["alcohol"]),
+        entry("2026-11-19", []),
+        entry("2026-11-20", ["caffeine"]),
+      ],
       scores,
       week,
     );
-    expect(effects).toEqual([{ tag: "alcohol", days: 2, recoveryDifference: -10 }]);
+    expect(effects).toEqual([{ tag: "alcohol", days: 2, recoveryDifference: -20 }]);
+  });
+
+  it("needs logged days without the tag to compare against", () => {
+    const scores = byDay([
+      score("2026-11-17", 50, 10, 70),
+      score("2026-11-19", 50, 10, 70),
+      score("2026-11-20", 90, 10, 70),
+    ]);
+    expect(
+      tagEffects(
+        [entry("2026-11-16", ["alcohol"]), entry("2026-11-18", ["alcohol"])],
+        scores,
+        week,
+      ),
+    ).toEqual([]);
   });
 
   it("skips a tag whose next day falls outside the period", () => {
