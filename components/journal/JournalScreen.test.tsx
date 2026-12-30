@@ -139,10 +139,10 @@ describe("JournalScreen past entries", () => {
     expect(shown()).toBe(PAST_ENTRIES_PAGE);
     expect(screen.getByText("70 entries")).toBeTruthy();
 
-    await fireEvent.press(screen.getByText(/Show 30 more of 40/));
+    await fireEvent.press(screen.getByText("Show 30 more · 40 left"));
     expect(shown()).toBe(60);
 
-    await fireEvent.press(screen.getByText(/Show 10 more of 10/));
+    await fireEvent.press(screen.getByText("Show 10 more entries"));
     expect(shown()).toBe(70);
     expect(screen.queryByText(/Show \d+ more/)).toBeNull();
   });

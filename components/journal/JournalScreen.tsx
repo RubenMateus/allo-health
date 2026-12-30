@@ -188,8 +188,9 @@ export function JournalScreen() {
                   className="flex-row items-center justify-center gap-xs min-h-[40px] active:opacity-70"
                 >
                   <Text className="type-caption text-text-muted">
-                    Show {Math.min(hiddenCount, PAST_ENTRIES_PAGE)} more of{" "}
-                    {hiddenCount}
+                    {hiddenCount > PAST_ENTRIES_PAGE
+                      ? `Show ${PAST_ENTRIES_PAGE} more · ${hiddenCount} left`
+                      : `Show ${hiddenCount} more ${hiddenCount === 1 ? "entry" : "entries"}`}
                   </Text>
                   <ChevronDown color={colors.textMuted} size={14} />
                 </Pressable>
