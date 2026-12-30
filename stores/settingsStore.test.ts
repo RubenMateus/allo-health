@@ -32,16 +32,20 @@ describe("settings store", () => {
     expect(useSettingsStore.getState().themePreference).toBe("dark");
   });
 
-  it("persists the theme choice and last sync on the device", () => {
+  it("persists the theme choice, last sync and last backup on the device", () => {
     useSettingsStore.getState().setThemePreference("light");
     useSettingsStore
       .getState()
       .markSynced(new Date("2026-10-24T17:00:00.000Z"));
+    useSettingsStore
+      .getState()
+      .markBackedUp(new Date("2026-12-30T09:00:00.000Z"));
 
     const persisted = JSON.parse(mockMemory.get("allo-settings") ?? "{}");
     expect(persisted.state).toEqual({
       themePreference: "light",
       lastSyncedAt: "2026-10-24T17:00:00.000Z",
+      lastBackupAt: "2026-12-30T09:00:00.000Z",
       onboardingCompletedAt: null,
     });
   });
