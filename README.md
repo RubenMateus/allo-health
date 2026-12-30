@@ -77,7 +77,8 @@ Shown with the built-in sample data in the dark theme. Allo Health also has a li
 **Getting started and settings**
 
 - **First-launch intro.** A short swipe-through explains the privacy model, what the three rings mean and where everything is, then offers to connect your health source and asks for your age and sex if it can't read them.
-- **Settings.** Tap the ••• button to choose a dark, light or system theme, edit your age and sex (used for VO₂ max ratings, body fat ratings and fitness age), re-sync your health data on demand, or replay the intro.
+- **Settings.** Tap the ••• button to choose a dark, light or system theme, edit your age and sex (used for VO₂ max ratings, body fat ratings and fitness age), re-sync your health data on demand, back up or restore your data, or replay the intro.
+- **Backup and restore.** Export your journal, score history and profile to a file through the share sheet, and keep it wherever you like. Restore it on a new phone to bring everything back. The app never uploads it.
 - **Quick add.** The + button in the tab bar opens a journal check-in, today's readiness and sync.
 
 Units follow your region (for example mg/dL or mmol/L for glucose, kcal or kJ for energy, km or miles for distance), and times follow your phone's 12 or 24 hour setting.
@@ -89,6 +90,7 @@ Privacy is the core design rule of Allo Health, not a setting.
 - **Read only.** The app asks Apple Health or Health Connect for read access only. It never writes to your health records.
 - **No network requests with health data.** Scores, estimates and guidance are calculated locally. Nothing is uploaded to a server.
 - **No analytics or tracking.** There are no analytics SDKs, crash reporters or ad trackers in the app.
+- **Backups are files you keep.** A backup is a file you save yourself through the share sheet. The app has no account or cloud of its own.
 - **You stay in control.** You can revoke access at any time in the Health app on iPhone or in Health Connect on Android.
 
 ## Where the data comes from

@@ -320,3 +320,36 @@ async function computeDay(
     dayStress: dayStress.status === "fulfilled" ? dayStress.value : [],
   });
 }
+
+/** Every stored day, for a backup. */
+export function exportStoredScores(
+  storage: ScoreStorage,
+): Promise<Record<string, DailyScore>> {
+  return withStoredDays(() => readStored(storage));
+}
+
+/**
+ * Adds days from a backup to the stored ones and returns how many were new.
+ * Days already stored here are kept, since they were scored from this phone's
+ * own Health data; today and days past the keep window are dropped as usual.
+ */
+export function importStoredScores(
+  storage: ScoreStorage,
+  days: Record<string, DailyScore>,
+  now = new Date(),
+): Promise<number> {
+  const today = toDayKey(now);
+  return withStoredDays(async () => {
+    const stored = await readStored(storage);
+    const before = new Set(Object.keys(stored));
+    for (const [date, day] of Object.entries(days))
+      if (!before.has(date)) stored[date] = day;
+    pruneStored(stored, today);
+    const added = Object.keys(stored).filter((date) => !before.has(date)).length;
+    if (!added) return 0;
+    const raw = JSON.stringify(stored);
+    await storage.setItem(STORAGE_KEY, raw);
+    parsed.set(storage, { raw, days: stored });
+    return added;
+  });
+}
