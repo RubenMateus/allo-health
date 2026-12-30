@@ -1,11 +1,10 @@
 import {
-  afterConnect,
   connectPageState,
   pageAfterSwipe,
   profileIntro,
   mergeProfile,
   needsProfile,
-  skipTarget,
+  SKIP_TARGET,
   usesSourceProfile,
 } from "./flow";
 
@@ -14,7 +13,7 @@ const complete = { birthDate: "1990-07-01", sex: "male" as const };
 
 describe("onboarding flow", () => {
   it("skips the intro pages straight to connect", () => {
-    expect(skipTarget()).toBe("connect");
+    expect(SKIP_TARGET).toBe("connect");
   });
 
   it("prefers the health source and fills gaps from the saved profile", () => {
@@ -47,9 +46,9 @@ describe("onboarding flow", () => {
   });
 
   it("asks for age and sex whenever a value is still missing", () => {
-    expect(afterConnect(missing)).toBe("profile");
-    expect(afterConnect({ birthDate: null, sex: "male" })).toBe("profile");
-    expect(afterConnect(complete)).toBe("done");
+    expect(needsProfile(missing)).toBe(true);
+    expect(needsProfile({ birthDate: null, sex: "male" })).toBe(true);
+    expect(needsProfile(complete)).toBe(false);
   });
 
   it("only trusts the health source's profile when access was granted", () => {

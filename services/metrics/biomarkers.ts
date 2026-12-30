@@ -117,7 +117,7 @@ export function ageOn(birthDate: string, now = new Date()): number {
 // Proceedings, 2022): 10th, 50th and 90th percentile VO2 max in ml/kg/min for each
 // age decade, keyed by the decade's midpoint.
 type Percentiles = readonly [p10: number, p50: number, p90: number];
-const vo2MaxReference: Record<BiologicalSex, Array<[number, Percentiles]>> = {
+const vo2MaxReference: Record<BiologicalSex, [number, Percentiles][]> = {
   male: [
     [25, [28.6, 46.5, 58.6]],
     [35, [24.9, 39.7, 55.5]],

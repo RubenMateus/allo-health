@@ -42,7 +42,7 @@ export type SleepData = {
 };
 
 export type StrainInputs = {
-  heartRateSamples: Array<HealthSample & { sampleMinutes: number }>;
+  heartRateSamples: (HealthSample & { sampleMinutes: number })[];
   activeEnergyKcal: number;
   restingHeartRate: number;
   maxHeartRate: number;

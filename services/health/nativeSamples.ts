@@ -157,11 +157,11 @@ export function pickMainSleep<T extends { end: number; asleepMinutes: number }>(
  * awake, and neighbours in the same stage are joined.
  */
 export function buildSleepTimeline(
-  intervals: Array<Interval & { stage: SleepStage }>,
+  intervals: (Interval & { stage: SleepStage })[],
   bedtime: number,
   wakeTime: number,
 ): SleepSegment[] {
-  const segments: Array<Interval & { stage: SleepStage }> = [];
+  const segments: (Interval & { stage: SleepStage })[] = [];
   const push = (stage: SleepStage, start: number, end: number) => {
     if (end <= start) return;
     const last = segments.at(-1);

@@ -25,7 +25,7 @@ export type RecoveryInputs = {
 };
 
 export type StressSummary = {
-  samples: Array<{ timestamp: string; value: number }>;
+  samples: { timestamp: string; value: number }[];
   lowest: number;
   highest: number;
   average: number;

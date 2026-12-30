@@ -237,7 +237,7 @@ export class MockHealthProvider implements HealthProvider {
     if (wake.getTime() > asOf.getTime()) wake.setDate(wake.getDate() - 1);
     // Earlier nights run a little shorter or longer, the same way each time.
     const scale = isSameDay(asOf, new Date()) ? 1 : 0.8 + dayNoise(wake) * 0.3;
-    const night: Array<[SleepStage, number]> = (
+    const night: [SleepStage, number][] = (
       [
         ["light", 20],
         ["deep", 45],
@@ -258,7 +258,7 @@ export class MockHealthProvider implements HealthProvider {
         ["rem", 38],
         ["light", 37],
         ["awake", 10],
-      ] satisfies Array<[SleepStage, number]>
+      ] satisfies [SleepStage, number][]
     ).map(([stage, minutes]) => [
       stage,
       stage === "awake" ? minutes : Math.round(minutes * scale),

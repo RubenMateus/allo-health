@@ -1,6 +1,7 @@
 import { Text, View } from "react-native";
 import Svg, { Line, Rect } from "react-native-svg";
 
+import { stageMinutes } from "@/services/health/nativeSamples";
 import type { SleepSegment, SleepStage } from "@/services/health/types";
 import { useTheme } from "@/theme/ThemeProvider";
 import { formatClock } from "@/utils/formatters";
@@ -82,18 +83,12 @@ export function Hypnogram({
     ticks.length > 4 ? ticks.filter((_, i) => i % 2 === 1) : ticks
   ).filter((tick) => x(tick) > 64 && plotWidth - x(tick) > 64);
 
+  const totals = stageMinutes(stages);
   const summary = rows
     .map((row) => {
-      const minutes = stages
-        .filter((segment) => rowOf(segment.stage) === row)
-        .reduce(
-          (sum, segment) =>
-            sum +
-            (new Date(segment.end).getTime() -
-              new Date(segment.start).getTime()) /
-              minute,
-          0,
-        );
+      // Matches rowOf: unstaged minutes count as light sleep on a staged night.
+      const minutes =
+        totals[row] + (staged && row === "light" ? totals.asleep : 0);
       return `${stageLabels[row]} ${Math.round(minutes)} minutes`;
     })
     .join(", ");
