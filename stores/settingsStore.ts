@@ -9,12 +9,15 @@ export type ThemePreference = ColorScheme | "system";
 type SettingsStore = {
   themePreference: ThemePreference;
   lastSyncedAt: string | null;
+  /** When a backup file was last made; null if never. */
+  lastBackupAt: string | null;
   /** When the first-launch intro was finished; null shows it on next launch. */
   onboardingCompletedAt: string | null;
   completeOnboarding: (at?: Date) => void;
   resetOnboarding: () => void;
   setThemePreference: (preference: ThemePreference) => void;
   markSynced: (at?: Date) => void;
+  markBackedUp: (at?: Date) => void;
 };
 
 export const useSettingsStore = create<SettingsStore>()(
@@ -23,12 +26,15 @@ export const useSettingsStore = create<SettingsStore>()(
       // Dark is the app's original look, so it stays the default.
       themePreference: "dark",
       lastSyncedAt: null,
+      lastBackupAt: null,
       onboardingCompletedAt: null,
       completeOnboarding: (at = new Date()) =>
         set({ onboardingCompletedAt: at.toISOString() }),
       resetOnboarding: () => set({ onboardingCompletedAt: null }),
       setThemePreference: (themePreference) => set({ themePreference }),
       markSynced: (at = new Date()) => set({ lastSyncedAt: at.toISOString() }),
+      markBackedUp: (at = new Date()) =>
+        set({ lastBackupAt: at.toISOString() }),
     }),
     {
       name: "allo-settings",

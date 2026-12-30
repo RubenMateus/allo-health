@@ -3,6 +3,8 @@ import { toDayKey } from "@/services/journal";
 import type { DailyScore } from "@/services/metrics/daily";
 
 import {
+  exportStoredScores,
+  importStoredScores,
   KEEP_DAYS,
   loadScoreHistory,
   loadScoreRange,
@@ -426,4 +428,55 @@ describe("energy in stored days", () => {
     expect(history.slice(0, -1).every((day) => day.energy?.hourly.length === 25)).toBe(true);
   });
 
+});
+
+describe("backup import and export", () => {
+  const day = (date: string, strain: number) =>
+    ({
+      date,
+      strain,
+      recovery: 50,
+      sleepScore: 60,
+      strainBreakdown: null,
+      recoveryInputs: {},
+      energy: null,
+      computedAt: "2026-11-01T00:00:00.000Z",
+    }) as unknown as DailyScore;
+
+  it("exports every stored day", async () => {
+    const storage = memoryStorage();
+    storage.data.set("days", JSON.stringify({ [key(3)]: day(key(3), 4) }));
+    expect(await exportStoredScores(storage)).toEqual({
+      [key(3)]: day(key(3), 4),
+    });
+  });
+
+  it("adds missing days, keeps days already stored, and drops today", async () => {
+    const storage = memoryStorage();
+    storage.data.set("days", JSON.stringify({ [key(3)]: day(key(3), 4) }));
+
+    const added = await importStoredScores(
+      storage,
+      {
+        [key(3)]: day(key(3), 9),
+        [key(5)]: day(key(5), 7),
+        [key(0)]: day(key(0), 1),
+        [key(KEEP_DAYS + 5)]: day(key(KEEP_DAYS + 5), 2),
+      },
+      NOW,
+    );
+
+    expect(added).toBe(1);
+    expect(stored(storage)).toEqual({
+      [key(3)]: day(key(3), 4),
+      [key(5)]: day(key(5), 7),
+    });
+  });
+
+  it("writes nothing when the backup adds no days", async () => {
+    const storage = memoryStorage();
+    const setItem = jest.spyOn(storage, "setItem");
+    expect(await importStoredScores(storage, {}, NOW)).toBe(0);
+    expect(setItem).not.toHaveBeenCalled();
+  });
 });

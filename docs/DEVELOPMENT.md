@@ -129,7 +129,7 @@ Everything the app saves stays on the phone, in SQLite key-value stores (expo-sq
 
 | Database | What it holds |
 | --- | --- |
-| `settings.db` | Theme, last sync time, and when the intro was finished |
+| `settings.db` | Theme, last sync time, last backup time, and when the intro was finished |
 | `journal.db` | Journal check-ins |
 | `profile.db` | Birth year and sex entered in the app |
 | `scores.db` | Daily strain, recovery and sleep scores and the Energy Bank's hourly curve for up to 730 days, so the week strip, month calendar, 14-day charts and summaries load without re-reading Health |
@@ -138,11 +138,15 @@ The home and lock screen widgets also keep their last props (today's three score
 
 The score history is a cache (`services/scores/history.ts`). The first time, the app computes the last 14 days from Health. After that it keeps finished days and only recomputes the last 2 (watches sync late) plus any empty day from the past week, at most every 6 hours. Days you browse further back are read live from Health and then cached. Deleting the app clears all four databases.
 
+### Backups
+
+Settings → Backup writes the journal, the stored scores and the age and sex from the profile to one JSON file (`allo-health-backup-YYYY-MM-DD.json`) in the app's cache, then opens the system share sheet so the person chooses where it goes (Files, iCloud Drive, a computer). The app never uploads it. Restore opens the system file picker, shows what the file holds, and on confirm adds it to what is already on the phone: missing journal days are added and a day on both keeps the check-in saved last, stored score days are kept and only missing ones are added, and age or sex fill in only where empty. Nothing is deleted. The file format lives in `services/backup/` (`BACKUP_VERSION`); bump it when the layout changes in a way older builds can't read, and they will refuse the file instead of misreading it.
+
 ## When to rebuild the development client
 
 Rebuild with `bun run ios` / `bun run android` whenever you:
 
-- add or upgrade a package that contains native code (for example `expo-sqlite`),
+- add or upgrade a package that contains native code (for example `expo-sqlite`, or `expo-file-system` and `expo-sharing` for backups),
 - change native config in `app.json` (permissions, plugins, bundle identifier, icons),
 - pull changes from someone else that did either of the above.
 

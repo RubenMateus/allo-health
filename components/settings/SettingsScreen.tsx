@@ -22,6 +22,7 @@ import {
 } from "react-native";
 
 import { ProfileForm } from "@/components/profile/ProfileForm";
+import { BackupCard } from "@/components/settings/BackupCard";
 import {
   Card,
   Hairline,
@@ -163,6 +164,11 @@ export function SettingsScreen() {
             </Text>
           )}
         </Card>
+      </View>
+
+      <View className="mb-section">
+        <SectionHeader eyebrow="Your data" title="Backup" />
+        <BackupCard />
       </View>
 
       <Pressable
