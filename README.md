@@ -73,6 +73,7 @@ Shown with the built-in sample data in the dark theme. Allo Health also has a li
 **Journal**
 
 - **Daily check-in.** Mood, energy and habits like caffeine, alcohol or late meals, with a weekly overview. Entries are stored only on your phone.
+- **What your tags do.** For each tag over the last 90 days, your recovery and sleep the morning after, against mornings after days you checked in without it. A tag shows a number once it has 3 tagged and 3 untagged mornings.
 
 **Getting started and settings**
 
